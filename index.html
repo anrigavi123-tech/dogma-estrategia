@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf4ec">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Referentes, oferta de lanzamiento y bitácora comercial de Dogma Pets y De La Sierra Vet.">
+  <title>Estrategia comercial · Dogma y De La Sierra Vet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./estilos.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="top">
+    <div class="wrap head">
+      <a class="brand" href="#inicio" aria-label="Dogma y De La Sierra Vet · inicio">
+        <strong>dogma<span>.</span></strong>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="sierra">De La Sierra <small>VET</small></span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#inicio" aria-current="page">Inicio</a>
+        <a href="#referentes">Referentes</a>
+        <a href="#comparar">Comparar</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#sesiones">Sesiones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap" tabindex="-1">
+    <section class="view" id="vista-inicio" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="titulo-inicio" tabindex="-1">De comunidad<br>a <em>clientes.</em></h1>
+          <p>Cómo convertir la confianza que Juliana ya genera en la primera oferta educativa de Dogma.</p>
+          <div class="actions">
+            <a class="button primary" href="#ofertas">Ver propuesta de lanzamiento <span aria-hidden="true">↗</span></a>
+            <a class="textlink" href="#referentes">Explorar referentes <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="art-field"></div>
+          <img src="https://heydogma.com/assets/dogma-perrito-optimized-DwRE9_9q.webp" alt="Perrito de Dogma" width="480" height="480" fetchpriority="high">
+          <a class="art-credit" href="https://heydogma.com/" target="_blank" rel="noopener">Ilustración de Dogma Pets <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="decision">
+        <div>
+          <p class="label">Masterclass · 18 de enero de 2027</p>
+          <h2>Una oferta, una decisión de compra.</h2>
+          <p>Probar una cohorte en vivo a US$350. Elegir entre separación y cachorros por conversaciones con tutores, interés concreto y capacidad de entrega.</p>
+        </div>
+        <ol class="simple-path" aria-label="Recorrido propuesto">
+          <li>Contenido de Juliana</li><li>Masterclass</li><li>Reserva de la cohorte</li>
+        </ol>
+      </div>
+      <div class="home-links">
+        <a href="#referentes"><strong>Investigación</strong><span>9 casos en 3 regiones</span><b aria-hidden="true">↗</b></a>
+        <a href="#ofertas"><strong>Escalera de productos</strong><span>De la guía abierta al inmersivo</span><b aria-hidden="true">↗</b></a>
+        <a href="#sesiones"><strong>Bitácora</strong><span>Hitos, acuerdos y responsables</span><b aria-hidden="true">↗</b></a>
+      </div>
+    </section>
+
+    <section class="view" id="vista-referentes" aria-labelledby="titulo-referentes" hidden>
+      <div class="page-intro">
+        <h1 id="titulo-referentes" tabindex="-1">Referentes <em>comerciales.</em></h1>
+        <p>Nueve recorridos desde el contenido gratuito hasta la compra, con ejemplos, evidencia y aprendizajes para Dogma.</p>
+      </div>
+      <div class="controls">
+        <div id="filtros" class="chips" role="group" aria-label="Filtrar por región"></div>
+        <label class="search"><span class="visually-hidden">Buscar por marca o estrategia</span><input id="buscar" type="search" placeholder="Busca una marca o estrategia"></label>
+      </div>
+      <div id="conteo" class="result-count" role="status"></div>
+      <div class="catalog">
+        <div id="lista-casos" class="case-list" aria-label="Referentes"></div>
+        <article id="caso" class="paper dossier" aria-label="Detalle del referente"></article>
+      </div>
+      <p id="tipo-cambio" class="footnote"></p>
+    </section>
+
+    <section class="view" id="vista-comparar" aria-labelledby="titulo-comparar" hidden>
+      <div class="page-intro">
+        <h1 id="titulo-comparar" tabindex="-1">Compara <em>dos modelos.</em></h1>
+        <p>Mira qué regala cada marca, cómo hace la oferta y qué respalda su estrategia.</p>
+      </div>
+      <div class="pair">
+        <label>Primer referente<select id="comparar-a"></select></label>
+        <label>Segundo referente<select id="comparar-b"></select></label>
+      </div>
+      <div id="comparacion" class="comparison" aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="vista-ofertas" aria-labelledby="titulo-ofertas" hidden>
+      <div class="page-intro">
+        <h1 id="titulo-ofertas" tabindex="-1">Escalera <em>de productos.</em></h1>
+        <p>Cuatro maneras de ayudar al tutor. Cada una tiene un motivo de compra y una señal para decidir qué sigue.</p>
+      </div>
+      <div class="launch">
+        <div>
+          <h2>Una cohorte para la masterclass.</h2>
+          <p>Probar separación y primeros meses del cachorro antes del evento. Presentar solo el tema que reúna más casos recientes, intención de pago y capacidad de entrega.</p>
+          <p><strong>Oferta propuesta.</strong> Programa en vivo con Juliana, cuatro encuentros y una ronda de feedback. Cerrar con una reserva pagada aplicable al precio, cuando fechas, cupo y condiciones estén aprobados.</p>
+        </div>
+        <div class="price-board"><strong>US$350</strong><span>Precio por validar</span></div>
+      </div>
+      <div id="escalera" class="ladder"></div>
+      <div class="bottom-insight">
+        <h2>Cuándo probar el taller económico</h2>
+        <p>Después de presentar la cohorte, ofrecer el taller a quienes mostraron interés y todavía buscan un primer paso. Medir cuántos pagan, usan el material y después piden práctica guiada.</p>
+        <p><strong>Antes de confirmar cupos:</strong> mínimo de matrículas = costo fijo de entrega ÷ (precio neto por matrícula − costo variable por alumno), redondeado hacia arriba. Si el margen por plaza es cero o negativo, ajustar el precio o la entrega.</p>
+      </div>
+    </section>
+
+    <section class="view" id="vista-sesiones" aria-labelledby="titulo-sesiones" hidden>
+      <div class="page-intro session-intro">
+        <div><h1 id="titulo-sesiones" tabindex="-1">Sesiones y <em>acuerdos.</em></h1><p>Registra qué se decidió, quién se encarga y qué sigue.</p></div>
+        <button class="button primary" id="nueva" type="button">Nueva sesión</button>
+      </div>
+      <p class="notice">Los borradores se guardan en este navegador. El historial compartido se actualiza desde GitHub con notas aprobadas para publicar.</p>
+      <p class="status" id="estado-sesiones" role="status"></p>
+      <div id="sesiones-lista" class="session-list"></div>
+      <form id="editor" class="paper session-editor" hidden>
+        <h2 id="editor-titulo" tabindex="-1">Nueva sesión</h2>
+        <label>Nombre de la sesión<input id="ses-titulo" required maxlength="100"></label>
+        <div class="pair">
+          <label>Fecha<input id="ses-fecha" type="date" required></label>
+          <label>Estado<select id="ses-estado"><option>Por acordar</option><option>Programada</option><option>Realizada</option></select></label>
+        </div>
+        <label>Decisiones<textarea id="ses-decisiones" rows="3" maxlength="1500" placeholder="Una decisión por línea"></textarea></label>
+        <fieldset>
+          <legend>Tareas y responsables</legend>
+          <div id="tareas-editor"></div>
+          <button type="button" class="button secondary" id="agregar-tarea">Añadir tarea</button>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" class="button primary">Guardar en este navegador</button>
+          <button type="button" class="button secondary" id="cancelar-edicion">Cancelar</button>
+        </div>
+      </form>
+      <div class="actions session-actions">
+        <button id="exportar" type="button" class="button secondary">Exportar borradores</button>
+        <a href="https://github.com/anrigavi123-tech/dogma-estrategia/blob/main/README.md" class="textlink" target="_blank" rel="noopener">Cómo publicar acuerdos <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">
+    <span>Dogma Pets y De La Sierra Vet</span>
+    <span>Investigación actualizada el 17 de diciembre de 2026</span>
+  </div></footer>
+  <noscript><p class="wrap">Activa JavaScript para explorar referentes, comparar ofertas y usar la bitácora.</p></noscript>
+</body>
+</html>
