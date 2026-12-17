@@ -1,4 +1,4 @@
-import { cases, regions, fx, ladder } from './referentes.js';
+import { cases, regions, fx, ladder } from './referentes.js?v=a8731e816c82';
 
 const byId = (id) => document.getElementById(id);
 const clean = (value) => String(value).replace(/[&<>"']/g, (char) => ({
