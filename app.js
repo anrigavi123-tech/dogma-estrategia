@@ -174,7 +174,10 @@ function validSessions(value) {
   return Array.isArray(value) && value.every((session) => session && typeof session.id === 'string'
     && typeof session.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(session.date)
     && !Number.isNaN(Date.parse(session.date)) && typeof session.status === 'string'
-    && Array.isArray(session.decisions) && Array.isArray(session.tasks));
+    && Array.isArray(session.decisions) && session.decisions.every((line) => typeof line === 'string')
+    && Array.isArray(session.tasks) && session.tasks.every((task) => task && typeof task.title === 'string'
+      && typeof task.owner === 'string' && typeof task.status === 'string'
+      && (!task.due || (/^\d{4}-\d{2}-\d{2}$/.test(task.due) && !Number.isNaN(Date.parse(task.due))))));
 }
 
 function restoreDrafts() {
@@ -203,7 +206,8 @@ function renderSessions() {
     return `<details ${local ? 'open' : ''}><summary><time datetime="${clean(session.date)}">${clean(formatDate(session.date))}</time>
       ${clean(session.title)} <small>${clean(session.status)}</small>${local ? '<small>Borrador local</small>' : ''}</summary>
       <div class="session-body"><h3>Decisiones</h3>${decisions}<h3>Tareas</h3>${tasks}
-      <button type="button" class="button secondary" data-edit="${clean(session.id)}">Editar como borrador</button></div></details>`;
+      <div class="actions"><button type="button" class="button secondary" data-edit="${clean(session.id)}">Editar como borrador</button>
+      ${local ? `<button type="button" class="button secondary" data-discard="${clean(session.id)}">Descartar borrador</button>` : ''}</div></div></details>`;
   }).join('') : '<p>Agrega una sesión para empezar la bitácora.</p>';
 }
 
@@ -241,8 +245,18 @@ function showEditor(session = null) {
 
 byId('nueva').addEventListener('click', () => showEditor());
 byId('sesiones-lista').addEventListener('click', (event) => {
-  const button = event.target.closest('[data-edit]');
-  if (button) showEditor(visibleSessions().find(({id}) => id === button.dataset.edit));
+  const edit = event.target.closest('[data-edit]');
+  if (edit) showEditor(visibleSessions().find(({id}) => id === edit.dataset.edit));
+  const discard = event.target.closest('[data-discard]');
+  if (!discard) return;
+  if (discard.dataset.discard === editing) editor.hidden = true;
+  try {
+    saveDrafts(drafts.filter(({id}) => id !== discard.dataset.discard));
+    byId('nueva').focus();
+    statusLine.textContent = 'Borrador local descartado.';
+  } catch {
+    statusLine.textContent = 'El navegador no pudo descartar el borrador.';
+  }
 });
 byId('agregar-tarea').addEventListener('click', () => addTask().querySelector('input').focus());
 byId('cancelar-edicion').addEventListener('click', () => {
@@ -269,12 +283,9 @@ editor.addEventListener('submit', (event) => {
     decisions: byId('ses-decisiones').value.split('\n').map((line) => line.trim()).filter(Boolean),
     tasks,
   };
-  const next = [...drafts.filter(({id}) => id !== session.id), session];
   try {
-    localStorage.setItem(storageKey, JSON.stringify(next));
-    drafts = next;
+    saveDrafts([...drafts.filter(({id}) => id !== session.id), session]);
     editor.hidden = true;
-    renderSessions();
     byId('nueva').focus();
     statusLine.textContent = 'Borrador guardado en este navegador.';
   } catch {
@@ -282,6 +293,12 @@ editor.addEventListener('submit', (event) => {
     statusLine.scrollIntoView({ block: 'nearest' });
   }
 });
+
+function saveDrafts(next) {
+  localStorage.setItem(storageKey, JSON.stringify(next));
+  drafts = next;
+  renderSessions();
+}
 
 byId('exportar').addEventListener('click', () => {
   const file = new Blob([`${JSON.stringify(drafts, null, 2)}\n`], { type: 'application/json' });
